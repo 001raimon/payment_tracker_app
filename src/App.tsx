@@ -54,16 +54,6 @@ function matchPayment(row, customers) {
   return bestScore >= 0.6 ? { customer: best, score: bestScore } : null;
 }
 
-function generateExcel(customers) {
-  const ws = XLSX.utils.json_to_sheet(customers.map(c => ({
-    ID: c.id, Name: c.name, Fee: c.fee,
-    Status: c.paid ? "PAID" : "UNPAID",
-    "Matched by": c.matchedBy || ""
-  })));
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, "Payment Status");
-  return XLSX.write(wb, { bookType: "xlsx", type: "base64" });
-}
 
 const Badge = ({ children, variant = "neutral" }) => {
   const map = {
@@ -220,7 +210,7 @@ export default function App() {
   };
 
   return (
-    <div style={{ fontFamily: "var(--font-sans)", color: "var(--color-text-primary)", padding: "1.5rem 1.5rem 2rem", maxWidth: 680 }}>
+    <div style={{ fontFamily: "var(--font-sans)", color: "var(--color-text-primary)", padding: "1.5rem 1.5rem 2rem", maxWidth: 680, margin: "0 auto" }}>
 
       <div style={{ marginBottom: 24 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
